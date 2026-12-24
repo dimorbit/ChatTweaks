@@ -13,6 +13,7 @@
     "ChatHoverMixin",
     //? if = 1.8.9
     //"ChatMessageC2SPacketMixin",
+    "ChatRescaleMixin",
     "ChatScreenMixin",
     "ComponentRenderUtilsMixin",
     "EditBoxMixin",
@@ -21,7 +22,9 @@
     "GuiMixin",
     //? if > 1.8.9
     "LiteralCommandNodeMixin",
+    "MessageLinesMixin",
     "MutableComponentMixin",
+    "RecordMessageMixin",
     "ScreenMixin",
     "StyleMixin"
   ],

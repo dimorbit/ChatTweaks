@@ -1,6 +1,7 @@
 package org.polyfrost.chattweaks.config;
 
 import org.polyfrost.chattweaks.ChatTweaks;
+import org.polyfrost.chattweaks.util.ChatCompat;
 import org.polyfrost.oneconfig.api.config.v1.Config;
 import org.polyfrost.oneconfig.api.config.v1.annotations.Color;
 import org.polyfrost.oneconfig.api.config.v1.annotations.Dropdown;
@@ -22,10 +23,16 @@ public class ChatTweaksConfig extends Config {
             disableAllUnless("modEnabled");
             VanillaChatOptions.attach(tree);
         }
+        for (String option : new String[]{"modEnabled", "timestamps", "timestampsFormat", "timestampsStyle", "timestampsBrackets",
+                "timestampsLeftBracket", "timestampsRightBracket", "timestampsColor", "onlyNewTimestamps", "secondsOnTimestamps",
+                "compactChatFormat", "compactChatColor"}) {
+            addCallback(option, ChatCompat::rescaleChat);
+        }
         hideIf("timestampsLeftBracket", () -> timestampsBrackets != 5);
         hideIf("timestampsRightBracket", () -> timestampsBrackets != 5);
         hideIf("saveChatHistoryInterval", () -> !saveChatHistory);
         hideIf("sessionMarkers", () -> !saveChatHistory);
+        hideIf("mentionPingVolume", () -> !mentionPing);
     }
 
     @Switch(
@@ -202,12 +209,23 @@ public class ChatTweaksConfig extends Config {
     )
     public boolean shiftChat;
 
+    //? if > 1.8.9 {
     @Switch(
             title = "Bypass Command Length Limit",
             description = "Let commands go past the 256 character limit vanilla puts on chat.",
             subcategory = "Commands"
     )
     public boolean bypassCommandLimit = true;
+    //?}
+
+    //? if = 1.8.9 {
+    /*@Switch(
+            title = "Extended Chat Length",
+            description = "Raise the chat and command limit from 100 to 256 characters in singleplayer and on Hypixel.",
+            subcategory = "QOL"
+    )
+    public boolean extendedChatLength = true;
+    *///?}
 
     //? if > 1.8.9 {
     @Switch(
@@ -263,4 +281,19 @@ public class ChatTweaksConfig extends Config {
             min = 5, max = 50, step = 1
     )
     public float imagePreviewWidth = 25F;
+
+    @Switch(
+            title = "Mention Ping",
+            description = "Play a sound when another player says your username in chat.",
+            subcategory = "Mention Ping"
+    )
+    public boolean mentionPing;
+
+    @Slider(
+            title = "Mention Ping Volume",
+            description = "How loud the ping is, in %.",
+            subcategory = "Mention Ping",
+            min = 0, max = 100, step = 1
+    )
+    public float mentionPingVolume = 50F;
 }

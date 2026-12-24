@@ -44,6 +44,7 @@ Hover over a link in chat to see the image next to your cursor. This works for w
 - Hold Shift while pressing Enter to keep the chat open
 - Fuzzy command autocomplete (not on 1.8.9)
 - Hide empty chat messages
+- Play a sound when someone says your username
 
 ![Settings](.github/images/settings.gif)
 
@@ -54,7 +55,7 @@ ChatTweaks does not work together with Chat Patches.
 ## Supported versions
 
 - Minecraft 1.8.9 on Ornithe.
-- Minecraft 1.21.1-26.3 on Fabric.
+- Minecraft 1.21.1, 1.21.11, 26.1–26.3, and 26.4 on Fabric.
 
 ChatTweaks needs [OneConfig](https://modrinth.com/mod/oneconfig). The Fabric builds also need Fabric API.
 
